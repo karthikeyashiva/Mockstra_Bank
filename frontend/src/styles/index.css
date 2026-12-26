@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    color: #172033;
+    background-color: #f4f3fa;
+  }
+
+  /* Ambient soft lavender-to-mint backdrop matching all 18 PDF screens */
+  .mockstra-canvas {
+    background-color: #f5f4fb;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 10% 8%, rgba(196, 138, 242, 0.14), transparent 65%),
+      radial-gradient(ellipse 55% 55% at 92% 90%, rgba(131, 228, 213, 0.16), transparent 65%),
+      radial-gradient(ellipse 45% 40% at 85% 12%, rgba(155, 183, 244, 0.1), transparent 70%);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #9bb7f4;
+    outline-offset: 2px;
+  }
+
+  /* Suppress browser-native reveal icons (e.g. Microsoft Edge ::-ms-reveal) so only the single app eye toggle renders outside the input. */
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear,
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none !important;
+    width: 0;
+    height: 0;
+  }
+}
+
+@layer components {
+  /* Double-border technique for crisp purple-to-cyan gradient outlines */
+  .mockstra-gradient-border {
+    border: 1.5px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, #c48af2 0%, #9bb7f4 48%, #83e4d5 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .mockstra-gradient-border-soft {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, rgba(196, 138, 242, 0.55) 0%, rgba(155, 183, 244, 0.45) 50%, rgba(131, 228, 213, 0.65) 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .mockstra-gradient-ring {
+    border: 2px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, #c48af2 0%, #9bb7f4 50%, #83e4d5 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .mockstra-surface-card {
+    @apply rounded-card bg-white shadow-card border border-mockstra-border/70;
+  }
+
+  .mockstra-skeleton {
+    background: linear-gradient(90deg, #edeff7 25%, #f7f8fc 50%, #edeff7 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .mockstra-watermark {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .account-number-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .account-number-grid {
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+    }
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

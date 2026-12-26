@@ -1,0 +1,53 @@
+MOCKSTRA BANK — INTEGRATION & END-TO-END VERIFICATION RESULTS
+Timestamp (IST): 2026-12-26
+
+========================================================================
+1. ISOLATED DESKTOP (1440x900) & MOBILE (390x844) BROWSER E2E (PLAYWRIGHT)
+========================================================================
+Test: backend/tests/test_browser_e2e_pw.py::test_full_e2e_desktop_and_mobile_journeys
+Status: PASSED (part of 134/134 pytest run in 409.32s)
+Scope Verified:
+  - Onboarding Screens 1 -> 2 -> 3 (/ -> /experience -> /bank)
+  - Unauthenticated protection redirect (/dashboard -> /sign-in)
+  - Customer registration + Email OTP confirmation + Review (/register -> /register/review -> /dashboard)
+  - 16-digit account number (482916375028xxxx) & MOCK IFSC (MOCK000000x)
+  - Cash Deposit (/deposit) & Cash Withdrawal (/withdraw) with denomination math
+  - Debit Card application & PIN review (/cards -> /cards/apply/debit -> /cards/review)
+  - ATM PIN verification + wrong-PIN countdown + transaction (/atm)
+  - Two-customer Money Transfer + Beneficiary verification + ReceiptModal (/transfer)
+  - Transaction History + PDF Statement (%PDF- verified) & CSV Statement export (/transactions)
+  - Transaction Analytics chart rendering (/analytics)
+  - Profile & Support Request creation (/profile?tab=support)
+  - AI Assistant route & + New Chat rendering (/ai)
+  - Admin fail-closed non-owner denial -> isolated DB2 Owner Setup -> All 8 Admin modules visible before/after activation -> OTP + Bootstrap Secret + Explicit Approval -> Admin Summary, Customers, Transactions, Analytics, Support Tickets, Security Logs, Owner Audit Log
+  - Mobile 390x844 responsive drawer & zero horizontal overflow across routes
+  - Live DB1/DB2 untouched assertion: True | Uncaught pageerrors: 0 | HTTP 5xx: 0
+
+========================================================================
+2. INTEGRATION TEST MATRIX RESULTS
+========================================================================
+- Owner Activation E2E + CLI Setup + DB2 Admin Security:
+  * test_owner_activation_e2e.py: 8/8 PASSED
+  * test_admin_security.py: 4/4 PASSED
+  * test_owner_setup_cli.py: 6/6 PASSED
+- ATM Card Locking, PIN Security & Recovery E2E:
+  * test_atm_cards_recovery.py: 10/10 PASSED
+  * test_remaining_banking_workflows_e2e.py (MB-05..MB-11): 7/7 PASSED
+- Dual-DB Physical Separation, Legacy Split & Consistency:
+  * test_authoritative_db_consistency.py: 7/7 PASSED
+  * test_identifiers_concurrency.py: 3/3 PASSED
+  * test_transactions_transfer_receipts.py: 4/4 PASSED
+  * test_money_transfer_complete.py: 5/5 PASSED
+- Live External AI + Tavily Web Search + Bilingual Mockstra Blueprint RAG:
+  * test_ai_knowledge_acceptance.py (incl. live Gemini EN/TE): 4/4 PASSED
+  * test_ai_multimodal_live.py (incl. live Gemini IST/TE/Vision): 6/6 PASSED
+  * test_ocr_voice_search_embeddings.py (incl. live Tavily): 10/10 PASSED
+- Production Config, Waitress WSGI & Secret Hygiene:
+  * test_production_config_and_wsgi.py: 11/11 PASSED (verified both in full suite & sequential run)
+
+========================================================================
+3. LIVE LOCAL SERVERS CHECK (NON-DESTRUCTIVE HEALTH)
+========================================================================
+- Backend Flask API (http://127.0.0.1:5000/api/health): HTTP 200 {"data":{"database":"sqlite","service":"Mockstra Bank API","status":"ok"},"success":true}
+- Vite Frontend Dev Server (http://localhost:5173/): HTTP 200
+- Vite Proxy -> Flask (/api/health via http://localhost:5173/api/health): HTTP 200

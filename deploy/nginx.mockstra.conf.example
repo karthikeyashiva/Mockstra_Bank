@@ -1,0 +1,43 @@
+# Mockstra Bank Production Nginx Reverse Proxy Template (SPEC-52)
+# Replace <YOUR_PRODUCTION_DOMAIN>, <TLS_CERT_PATH>, <TLS_KEY_PATH>, and <REPO_ROOT>.
+
+server {
+    listen 80;
+    server_name <YOUR_PRODUCTION_DOMAIN>;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name <YOUR_PRODUCTION_DOMAIN>;
+
+    ssl_certificate     <TLS_CERT_PATH>;
+    ssl_certificate_key <TLS_KEY_PATH>;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_session_timeout 1d;
+
+    client_max_body_size 12m;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Permissions-Policy "camera=(), geolocation=()" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'" always;
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_read_timeout 120s;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+    }
+
+    location / {
+        root <REPO_ROOT>/frontend/dist;
+        try_files $uri /index.html;
+    }
+}

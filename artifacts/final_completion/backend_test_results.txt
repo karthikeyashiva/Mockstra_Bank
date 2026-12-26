@@ -1,0 +1,76 @@
+MOCKSTRA BANK — BACKEND PYTEST SUITE RESULTS (POST-FINAL-EDIT)
+Timestamp (IST): 2026-12-26 (verified against unchanged codebase)
+Repository Root: C:\Users\putth\Desktop\MOCKSTAR_BANK\backend
+
+Command:
+  $env:RUN_LIVE_TAVILY_TEST='1'; $env:RUN_LIVE_AI_MULTIMODAL='1'
+  C:\Users\putth\AppData\Local\Programs\Python\Python314\python.exe -m pytest tests -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.11, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\putth\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\putth\Desktop\MOCKSTAR_BANK\backend
+plugins: anyio-4.16.0, langsmith-0.16.3
+collecting ... collected 134 items
+
+tests/test_admin_security.py (4/4 PASSED)
+  - test_admin_remains_unprovisioned_and_denies_normal_customer PASSED
+  - test_wrong_owner_otp_never_creates_owner_session_in_db2 PASSED
+  - test_dual_db_encrypted_terminal_setup_provisioning_recovery_and_csv_security PASSED
+  - test_bootstrap_secret_brute_force_rate_limited PASSED
+
+tests/test_ai_knowledge_acceptance.py (4/4 PASSED)
+  - test_blueprint_kb_versioned_ingestion_no_duplicates_and_no_secrets PASSED
+  - test_blueprint_kb_retrieval_across_all_modules_and_telugu_queries PASSED
+  - test_ai_knowledge_qa_permissions_prompt_injection_and_multiturn PASSED
+  - test_live_gemini_answers_mockstra_blueprint_questions_en_and_telugu PASSED [LIVE GEMINI]
+
+tests/test_ai_multimodal_live.py (6/6 PASSED)
+  - test_ist_timezone_fallback_date_injection_and_bilingual_english_telugu PASSED
+  - test_time_sensitive_auto_web_search_and_published_date_distinction PASSED
+  - test_ai_status_live_health_probe_cache_and_capability_flags PASSED
+  - test_multimodal_image_without_ocr_and_conversation_followup PASSED
+  - test_video_validation_migration_streaming_and_gemini_vs_non_gemini PASSED
+  - test_live_gemini_ist_telugu_tavily_vision_isolated_db PASSED [LIVE GEMINI]
+
+tests/test_ai_rag_complete.py (6/6 PASSED)
+tests/test_ai_rag_routes.py (4/4 PASSED)
+tests/test_analytics_notifications.py (2/2 PASSED)
+
+tests/test_atm_cards_recovery.py (10/10 PASSED)
+  - test_cards_lifecycle_deactivation_isolation_and_recovery_fallback PASSED
+  - test_atm_transactions_balance_enquiry_limits_and_pin_reset_invalidation PASSED
+  - test_atm_fourth_attempt_rejected_and_selected_card_isolation_recovery PASSED
+  - test_two_step_card_recovery_token_binding_and_invalidation PASSED
+  - test_daily_limit_value_date_bypass_and_atm_account_limit_blocked PASSED
+  - test_card_limit_requires_active_card_and_pin_reset_locks_on_three_failures PASSED
+  - test_dashboard_cards_atm_parity_when_card_blocked_pin PASSED
+  - test_recovery_questions_unicode_normalization_lockout_and_reenrollment PASSED
+  - test_card_pin_policy_rejects_reuse_weak_and_dob_pins PASSED
+  - test_card_recovery_otp_expired_reused_and_cross_customer_blocked PASSED
+
+tests/test_auth_otp_routes.py (8/8 PASSED)
+tests/test_authoritative_db_consistency.py (7/7 PASSED)
+tests/test_browser_e2e_pw.py (1/1 PASSED)
+tests/test_dev_seed.py (3/3 PASSED)
+tests/test_identifiers_concurrency.py (3/3 PASSED)
+tests/test_llm_grounding_pending.py (13/13 PASSED)
+tests/test_money_transfer_complete.py (5/5 PASSED)
+tests/test_ocr_voice_search_embeddings.py (10/10 PASSED) [incl. LIVE TAVILY]
+tests/test_owner_activation_e2e.py (8/8 PASSED)
+tests/test_owner_setup_cli.py (6/6 PASSED)
+tests/test_production_config_and_wsgi.py (11/11 PASSED)
+tests/test_remaining_banking_workflows_e2e.py (7/7 PASSED)
+tests/test_stabilization.py (6/6 PASSED)
+tests/test_statement_export.py (3/3 PASSED)
+tests/test_step1_factory.py (3/3 PASSED)
+tests/test_transactions_transfer_receipts.py (4/4 PASSED)
+
+======================= 134 passed in 409.32s (0:06:49) =======================
+Skipped: 0 | Failed: 0 | Live DB1 & DB2 touched: NO (isolated tmp_path SQLite files only)
+
+------------------------------------------------------------------------
+ADDITIONAL TARGETED RE-VERIFICATION OBSERVED IN FINAL COORDINATION RUN:
+- tests/test_atm_cards_recovery.py + tests/test_auth_otp_routes.py: 18 passed in 180.61s (0 failed)
+- tests/test_production_config_and_wsgi.py (sequential clean run): 11 passed in 39.87s (0 failed)
+  (Note: When run concurrently alongside 5 heavy test/shell processes earlier, test_waitress_serve_cli_boots_and_serves_health_on_isolated_temp_dbs timed out at 30s due to CPU contention; sequential verification confirmed 11/11 PASS.)

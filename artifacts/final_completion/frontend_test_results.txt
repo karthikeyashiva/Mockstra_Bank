@@ -1,0 +1,87 @@
+MOCKSTRA BANK — FRONTEND VERIFICATION RESULTS (POST-FINAL-EDIT)
+Timestamp (IST): 2026-12-26 (verified against unchanged codebase)
+Repository Root: C:\Users\putth\Desktop\MOCKSTAR_BANK\frontend
+
+========================================================================
+1. TYPESCRIPT TYPE CHECK
+========================================================================
+Command: npx tsc --noEmit
+Result: tsc exit=0 (0 errors)
+
+========================================================================
+2. VITEST + ACCESSIBILITY + COVERAGE SUITE
+========================================================================
+Command: npx vitest run --coverage
+
+ RUN  v2.1.9 C:/Users/putth/Desktop/MOCKSTAR_BANK/frontend
+      Coverage enabled with v8
+
+ ✓ src/__tests__/admin-access-nav.test.tsx (10 tests) 67534ms
+   ✓ MB-14 Admin navigation visibility and ShieldCheck icon isolation > renders exactly one Admin nav button with an SVG icon navigating to /admin when eligible is true 3064ms
+   ✓ MB-14 Admin navigation visibility and ShieldCheck icon isolation > renders zero Admin nav buttons when eligible is false 862ms
+   ✓ MB-14 Admin navigation visibility and ShieldCheck icon isolation > clears the Admin nav button when owner visibility updates from eligible true to false 1311ms
+   ✓ MB-14 Admin navigation visibility and ShieldCheck icon isolation > removes Admin nav button when signing out of Owner session and signing into a non-owner session 2483ms
+   ✓ AdminPage account/card monitoring and fail-closed gating > displays account IFSC/status, customer cards (including blocked_pin), transactions, and clears dashboard on 403 fail-closed error 11150ms
+   ✓ AdminPage account/card monitoring and fail-closed gating > keeps all 8 Admin modules visible and navigable while pending provisioning without lock icons or disabled primary actions, while enforcing backend 403 authorization 9901ms
+   ✓ AdminPage account/card monitoring and fail-closed gating > renders 8 Admin module sidebar links with icons ONLY for eligible owners and exercises all 8 modules on AdminPage 18015ms
+   ✓ AdminPage account/card monitoring and fail-closed gating > submits provisioning (never re-submits OTP) on Enter in Bootstrap Secret, validates checkbox/secret, wraps approval button, and opens Dashboard + 8 modules 12956ms
+   ✓ AdminPage account/card monitoring and fail-closed gating > restores active Owner session across F5 remount on any module, clears on End Admin Session, and clears expired tokens cleanly 7747ms
+ ✓ src/__tests__/pages-flows.test.tsx (16 tests) 95322ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Screen 1 -> 2 -> 3 onboarding navigation & founder credit work cleanly without page reload 1291ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Screens 4 -> 5 -> 6 preserve shared registration state, never expose secrets, and verify locked Gender options 9439ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Screen 9 Dashboard renders 16-digit Account Number, MOCK IFSC, KPIs & Money Transfer CTA when authenticated 5877ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Screen 10 Deposit & Screen 11 Withdrawal compute denominations live and only show Success badge after Flask commit 2751ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Screen 17 Money Transfer blocks self-transfer and displays verified masked recipient details 5282ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Screen 12 ATM verifies PIN & clears digits; Screens 13–16 Cards Management & Application flow works without redundant OTP 9300ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Supporting Modules (Analytics, History, Profile, Notifications) & Screen 18 AI Assistant render honestly from SQLite DTOs 6217ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > syncs OTP_COOLDOWN countdown on registration and keeps AI + New Chat clean 4071ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > passes axe-core accessibility audits on Welcome, Registration, and Dashboard 7265ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Issue 3 & Issue 6 UI flows: ForgotPassword Confirm->DONE and selected blocked card recovery 20755ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Owner Setup visibility, provisioning, and full Admin Dashboard render cleanly for matched owner 9468ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > Profile Support Requests tab submits and closes customer tickets cleanly 5055ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > CardApplicationContext clears stale draft when switching authenticated customers 5099ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > CardsManagementPage opens Card Recovery from Activated Cards filter when deactivated cards exist 1318ms
+   ✓ Mockstra Bank Output 3 Full Page & Workflow Suite > ForgotPasswordPage displays red alert role for invalid or expired OTP 1845ms
+ ✓ src/__tests__/banking-workflows.test.tsx (8 tests) 97877ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-05 MoneyTransferPage validates inputs, blocks deactivated recipients & insufficient funds, and opens receipt on success 13249ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-06 & MB-07 AtmPage handles wrong PIN / 3rd-strike card lock, Balance Enquiry mini-statement, & limit errors 10626ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-08 & MB-07 CardsManagementPage & CardApplicationPage handle shopping/prepaid issuance, limits, deactivation & PIN reset 28135ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-09 & MB-10 ProfilePage handles deactivated-account OTP/recovery reactivation and support validation/error states 9478ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-11 ForgotPasswordPage unlocks 3 Recovery Questions when daily OTP limit is reached and enforces password & answer rules 7657ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-12 DashboardPage and CardsManagementPage display consistent Blocked (PIN) counts and CardRecoveryModal refreshes Dashboard after reactivation 8848ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > MB-13 ProfilePage allows Recovery Questions re-enrollment with current password and Email OTP 14358ms
+   ✓ Banking Workflows UI Suite (MB-05 through MB-11) > CardRecoveryModal displays Email OTP switch and Profile Security re-enrollment link when recovery answers fail 5515ms
+ ✓ src/__tests__/ai-rag-ui.test.tsx (8 tests) 24403ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > displays live RAG sync counts, target model, stale chunk indicator, failed error banner, and Retry RAG Sync workflow 4255ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > surfaces error banner and toast when RAG sync trigger fails 1762ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > uploads a PDF document, refreshes sync status, and renders cited source references on chat 3317ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > enables Web Search & Voice toggles when configured, renders clickable web_search URLs, blocks unsafe URLs, and handles audio error fallback 3894ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > retains typed prompt and renders error banner when web search chat fails 2986ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > shows Connected & Verified badge, Video upload when videoSupported is true, and renders inline image/video previews 2256ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > displays honest health check warning when llmVerified is false and hides Video upload when unsupported 1409ms
+   ✓ MB-22 AI Assistant & RAG Sync Controls UI > supports cancelling an in-flight AI chat request via AbortController 4515ms
+ ✓ src/__tests__/targeted-coverage.test.tsx (12 tests) 4504ms
+ ✓ src/__tests__/money-transfer.test.tsx (2 tests) 16991ms
+ ✓ src/__tests__/deposit-withdraw-ui.test.tsx (6 tests) 20628ms
+ ✓ src/__tests__/prioritized-branches.test.tsx (8 tests) 2823ms
+ ✓ src/__tests__/extra-components.test.tsx (11 tests) 4111ms
+ ✓ src/__tests__/statement-export.test.tsx (3 tests) 11201ms
+ ✓ src/__tests__/components.test.tsx (10 tests) 5627ms
+ ✓ src/__tests__/a11y.test.tsx (2 tests) 7461ms
+   AXE_REPORT components_suite: passes=33 violations=0 incomplete=1 inapplicable=53
+   AXE_REPORT modals_suite: passes=17 violations=0 incomplete=1 inapplicable=68
+ ✓ src/__tests__/validation.test.ts (4 tests) 22ms
+ ✓ src/__tests__/currency.test.ts (3 tests) 74ms
+
+ Test Files  14 passed (14)
+      Tests  103 passed (103)
+   Duration  182.11s
+
+Coverage Summary (% v8):
+  All files          : 97.02% Stmts | 87.73% Branch | 90.97% Funcs | 97.02% Lines
+  components/banking : 98.52% Stmts | 83.33% Branch | 86.84% Funcs | 98.52% Lines
+  components/brand   : 99.65% Stmts | 94.00% Branch | 100.00% Funcs | 99.65% Lines
+  components/nav     : 93.59% Stmts | 80.95% Branch | 76.19% Funcs | 93.59% Lines
+  components/ui      : 98.21% Stmts | 92.94% Branch | 98.07% Funcs | 98.21% Lines
+  utils              : 92.21% Stmts | 85.96% Branch | 90.00% Funcs | 92.21% Lines
+vitest exit=0

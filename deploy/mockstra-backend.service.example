@@ -1,0 +1,30 @@
+# Mockstra Bank Production systemd Service Unit Template (Linux)
+# Copy to /etc/systemd/system/mockstra-backend.service after replacing paths and user.
+# Single-process multi-threaded Waitress WSGI avoids multi-process SQLite WAL lock contention.
+
+[Unit]
+Description=Mockstra Bank Flask REST API (Waitress WSGI + Dual SQLite)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mockstra
+Group=mockstra
+WorkingDirectory=/opt/mockstra-bank/backend
+Environment="FLASK_ENV=production"
+EnvironmentFile=/opt/mockstra-bank/backend/.env
+ExecStartPre=/opt/mockstra-bank/.venv/bin/python /opt/mockstra-bank/backend/wsgi.py --check
+ExecStart=/opt/mockstra-bank/.venv/bin/python /opt/mockstra-bank/backend/wsgi.py --host 127.0.0.1 --port 5000 --threads 4
+Restart=on-failure
+RestartSec=3
+
+# Service Hardening (persistent dual-SQLite directory ONLY writable)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/mockstra-bank
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+# Python / Flask
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+!.env.production.example
+backend/.env
+backend/.env.production
+backend/.venv*/
+backend/models/
+backend/instance/*.db
+backend/instance/*.db.*
+backend/instance/*.db-wal
+backend/instance/*.db-shm
+backend/instance/backups/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+.vite/
